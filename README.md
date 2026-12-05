@@ -23,6 +23,7 @@ Transformar el aprendizaje de ciencia y tecnología en una experiencia memorable
 ## 📚 Documentación Completa
 
 ### 🎯 Acceso Rápido a la Documentación
+- **[MCP del catálogo de demostración](./scripts/mcp-server/README.md)** - Resumen local de las plantillas públicas por categoría
 - **[📖 Índice Completo](./docs/INDEX.md)** - Navegación completa de toda la documentación
 - **[🏗️ Arquitectura](./docs/architecture/README.md)** - Diseño del sistema y patrones
 - **[🧩 Componentes](./docs/components/README.md)** - Librería de componentes React

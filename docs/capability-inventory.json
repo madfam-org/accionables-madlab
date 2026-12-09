@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "product": "madlab",
+  "service": "madlab",
+  "owner": "madfam-org/accionables-madlab",
+  "coverage": "partial",
+  "source_revision": "760f310bfdba2f08d1fd56af7a80912dd6aad681",
+  "observed_at": "2026-12-09T13:17:33+00:00",
+  "capabilities": [
+    {
+      "id": "demo-projects",
+      "label": "Plantillas de proyectos",
+      "job": "Explorar ejemplos sintéticos de proyectos antes de iniciar sesión.",
+      "audience": "public",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/demoProjects.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/demo-projects",
+          "action": "read",
+          "access": "public",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "project-workspace",
+      "label": "Proyectos del equipo",
+      "job": "Consultar la lista de proyectos a los que tiene acceso el usuario.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/projects.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/projects",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "project-creation",
+      "label": "Creación de proyectos",
+      "job": "Crear un proyecto en el espacio de trabajo autorizado.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/projects.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "POST /api/projects",
+          "action": "write",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "template-coverage",
+      "label": "Cobertura de plantillas",
+      "job": "Revisar el alcance de las plantillas públicas desde un cliente MCP.",
+      "audience": "public",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/scripts/mcp-server/server.py",
+      "surfaces": [
+        {
+          "kind": "mcp",
+          "entry": "get_public_demo_template_coverage",
+          "action": "read",
+          "access": "local_stdio",
+          "observed": "source_reviewed",
+          "transport": "stdio",
+          "setup": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/scripts/mcp-server/README.md",
+          "first_action": "get_public_demo_template_coverage({})"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}

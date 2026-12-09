@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   getStatusBasedProgress,
   getDateBasedProgress,
@@ -11,6 +11,15 @@ import {
 import { Task } from '../../data/types';
 
 describe('progressHelpers', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-09-23T12:00:00Z')); // ISO week 39
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   describe('getStatusBasedProgress', () => {
     it('should return 0 for not_started', () => {
       expect(getStatusBasedProgress('not_started')).toBe(0);
@@ -187,7 +196,6 @@ describe('progressHelpers', () => {
         manualStatus: 'completed',
       };
 
-      // Week 33 is in the past relative to current week
       expect(isTaskOverdue(task, 33)).toBe(false);
     });
 
@@ -205,7 +213,6 @@ describe('progressHelpers', () => {
         dependencies: [],
       };
 
-      // Week 50 is likely in the future
       expect(isTaskOverdue(task, 50)).toBe(false);
     });
   });
@@ -243,10 +250,7 @@ describe('progressHelpers', () => {
         manualStatus: 'planning',
       };
 
-      // Assuming week 33 is overdue
-      const urgency = getTaskUrgency(task, 25, 33);
-      // Could be high or critical depending on current date
-      expect(['low', 'medium', 'high', 'critical']).toContain(urgency);
+      expect(getTaskUrgency(task, 25, 33)).toBe('critical');
     });
   });
 });

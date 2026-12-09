@@ -47,7 +47,7 @@ patches:
 # The values below are placeholders that match production at branch
 # creation; they get overwritten on first staging deploy.
 images:
-- digest: sha256:3e1c76b30737a35493c0ea6daa8919dec7cd3910c285c27e0db09e804f1e15b7
+- digest: sha256:0e17d84094f9491547a4fa80afb32fd32ca682490afb58c358ea169218c31c5e
   name: ghcr.io/madfam-org/accionables-madlab-client
   newName: ghcr.io/madfam-org/accionables-madlab-client
 - digest: sha256:fc8d92d83386f3392b0b7efb96dece01de594ace9ad88c6d62f0d7108163f8c2

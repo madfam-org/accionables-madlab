@@ -5,7 +5,7 @@
   "owner": "madfam-org/accionables-madlab",
   "coverage": "partial",
   "source_revision": "760f310bfdba2f08d1fd56af7a80912dd6aad681",
-  "observed_at": "2026-12-09T13:17:33+00:00",
+  "observed_at": "2026-12-09T18:18:07+00:00",
   "capabilities": [
     {
       "id": "demo-projects",
@@ -78,6 +78,60 @@
           "transport": "stdio",
           "setup": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/scripts/mcp-server/README.md",
           "first_action": "get_public_demo_template_coverage({})"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "project-phases",
+      "label": "Fases del programa",
+      "job": "Consultar las fases disponibles para planear las actividades.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/phases.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/phases",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "task-schedule",
+      "label": "Calendario de tareas",
+      "job": "Consultar las tareas del proyecto y sus relaciones de planeación.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/tasks.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/tasks",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "task-creation",
+      "label": "Registro de tareas",
+      "job": "Agregar una tarea con sus atributos de planeación al proyecto autorizado.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/tasks.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "POST /api/tasks",
+          "action": "write",
+          "access": "authenticated",
+          "observed": "source_reviewed"
         }
       ],
       "offers": []

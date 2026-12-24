@@ -12,9 +12,9 @@ resources:
 - network-policies.yaml
 
 images:
-- digest: sha256:631295479438c7a41c3141896331dc8510b6d25a52996074c78be8c50594170e
+- digest: sha256:544804d08e2e4bc4c6c925a147fc32950ef2912567b601ac625ee5509f3f4319
   name: ghcr.io/madfam-org/accionables-madlab-client
   newName: ghcr.io/madfam-org/accionables-madlab-client
-- digest: sha256:bac252aab814af81d1652d068823fb71941176d7d57ec6a1c30c4bc2f8076f50
+- digest: sha256:fc8d92d83386f3392b0b7efb96dece01de594ace9ad88c6d62f0d7108163f8c2
   name: ghcr.io/madfam-org/accionables-madlab-server
   newName: ghcr.io/madfam-org/accionables-madlab-server

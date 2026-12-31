@@ -4,6 +4,7 @@ import { db } from '../config/database.js';
 import { projects, tasks, projectMembers, users } from '../db/schema.js';
 import { verifyJWT } from '../middleware/auth.js';
 import { upsertLocalUser } from '../services/users.js';
+import { describeDbError } from '../config/describeDbError.js';
 import {
   idParamSchema,
   createProjectSchema,
@@ -155,7 +156,10 @@ export async function projectRoutes(fastify: FastifyInstance) {
     try {
       createdBy = await upsertLocalUser(request.user!);
     } catch (error) {
-      fastify.log.error(error, 'Failed to upsert local user for project creation');
+      fastify.log.error(
+        describeDbError(error),
+        'Failed to upsert local user for project creation',
+      );
       return reply.code(500).send({
         success: false,
         error: 'Failed to resolve authenticated user',

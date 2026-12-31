@@ -14,7 +14,6 @@ export interface WaitlistSignupRequest {
     source?: string;
     referrer?: string;
     name?: string;
-    ndProfile?: 'adhd' | 'autism' | 'dyslexia' | 'other';
     useCase?: string;
 }
 

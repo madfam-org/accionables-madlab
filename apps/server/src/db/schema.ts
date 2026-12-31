@@ -245,7 +245,7 @@ export const waitlist = pgTable('waitlist', {
 
   // Optional profile info
   name: varchar('name', { length: 255 }),
-  ndProfile: varchar('nd_profile', { length: 50 }), // adhd, autism, dyslexia, other
+  ndProfile: varchar('nd_profile', { length: 50 }), // no longer collected; signup never writes it
   useCase: text('use_case'), // What they want to use MADLAB for
 
   // Tracking

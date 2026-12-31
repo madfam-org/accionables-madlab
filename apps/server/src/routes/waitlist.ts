@@ -4,6 +4,7 @@ import { db } from '../config/database.js';
 import { waitlist } from '../db/schema.js';
 import { count, eq } from 'drizzle-orm';
 import { verifyJWT, requireRoles } from '../middleware/auth.js';
+import { describeDbError } from '../config/describeDbError.js';
 
 // In-memory TTL cache for /waitlist/count. The endpoint is intentionally
 // public ("social proof"), so it's a trivial DoS / DB-hammer surface without
@@ -36,13 +37,13 @@ function bucketForDisplay(n: number): { displayCount: number; display: string } 
   return { displayCount: v, display: `${v}+` };
 }
 
-// Validation schema
+// Validation schema. Unknown keys are dropped, not rejected, so a client that
+// still sends a retired field signs up normally and the field is not stored.
 const waitlistSignupSchema = z.object({
   email: z.string().email('Invalid email address'),
   source: z.string().max(100).default('landing'),
   referrer: z.string().max(2000).optional(),
   name: z.string().max(255).optional(),
-  ndProfile: z.enum(['adhd', 'autism', 'dyslexia', 'other']).optional(),
   useCase: z.string().max(1000).optional(),
 });
 
@@ -62,7 +63,7 @@ export async function waitlistRoutes(fastify: FastifyInstance) {
       });
     }
 
-    const { email, source, referrer, name, ndProfile, useCase } = result.data;
+    const { email, source, referrer, name, useCase } = result.data;
 
     try {
       // Check if email already exists
@@ -92,13 +93,12 @@ export async function waitlistRoutes(fastify: FastifyInstance) {
         source,
         referrer,
         name,
-        ndProfile,
         useCase,
         ipCountry,
         userAgent: request.headers['user-agent'],
       }).returning({ id: waitlist.id, createdAt: waitlist.createdAt });
 
-      fastify.log.info(`New waitlist signup: ${email} from ${source}`);
+      fastify.log.info(`New waitlist signup: id=${newSignup.id} from ${source}`);
 
       return reply.code(201).send({
         success: true,
@@ -115,7 +115,7 @@ export async function waitlistRoutes(fastify: FastifyInstance) {
         });
       }
 
-      fastify.log.error(error);
+      fastify.log.error(describeDbError(error), 'Failed to join waitlist');
       return reply.code(500).send({
         success: false,
         error: 'Failed to join waitlist',

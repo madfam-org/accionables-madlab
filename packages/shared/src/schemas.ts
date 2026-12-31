@@ -156,7 +156,6 @@ export const waitlistSignupSchema = z.object({
   source: z.string().max(100).default('landing'),
   referrer: z.string().max(2000).optional(),
   name: z.string().max(255).optional(),
-  ndProfile: z.enum(['adhd', 'autism', 'dyslexia', 'other']).optional(),
   useCase: z.string().max(1000).optional(),
 });
 

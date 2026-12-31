@@ -4,70 +4,82 @@
   "service": "madlab",
   "owner": "madfam-org/accionables-madlab",
   "coverage": "partial",
-  "source_revision": "760f310bfdba2f08d1fd56af7a80912dd6aad681",
-  "observed_at": "2026-12-09T18:18:07+00:00",
+  "source_revision": "66fa96bbb8e58f247893517bc329446e92c82c7c",
+  "observed_at": "2026-12-28T08:41:51+00:00",
   "capabilities": [
     {
       "id": "demo-projects",
-      "label": "Plantillas de proyectos",
-      "job": "Explorar ejemplos sintéticos de proyectos antes de iniciar sesión.",
+      "label": "Ejemplos públicos de proyectos",
+      "job": "Explorar las plantillas de ejemplo antes de iniciar sesión. La portada muestra hasta seis ejemplos del catálogo público.",
       "audience": "public",
       "lifecycle": "demo",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/demoProjects.ts",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/demoProjects.ts#L17-L26",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/demo-projects",
           "action": "read",
           "access": "public",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/demoProjects.ts#L17-L26"
+        },
+        {
+          "kind": "browser",
+          "entry": "https://madlab.quest/",
+          "action": "read",
+          "access": "public",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/client/src/pages/LandingPage.tsx#L306-L315",
+          "first_action": "Revisar las tarjetas de proyectos de demostración de la portada."
         }
       ],
       "offers": []
     },
     {
       "id": "project-workspace",
-      "label": "Proyectos del equipo",
-      "job": "Consultar la lista de proyectos a los que tiene acceso el usuario.",
+      "label": "Actividad de los proyectos",
+      "job": "Consultar los proyectos de la lista y revisar los recuentos de integrantes y tareas por estado.",
       "audience": "workspace_member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/projects.ts",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/projects.ts#L43-L50",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/projects",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/projects.ts#L18-L20"
         }
       ],
       "offers": []
     },
     {
       "id": "project-creation",
-      "label": "Creación de proyectos",
-      "job": "Crear un proyecto en el espacio de trabajo autorizado.",
+      "label": "Alta de un proyecto",
+      "job": "Registrar un proyecto con sus fechas de planificación desde una cuenta del espacio de trabajo.",
       "audience": "workspace_member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/projects.ts",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/projects.ts#L167-L180",
       "surfaces": [
         {
           "kind": "api",
           "entry": "POST /api/projects",
           "action": "write",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/projects.ts#L143-L148"
         }
       ],
       "offers": []
     },
     {
       "id": "template-coverage",
-      "label": "Cobertura de plantillas",
-      "job": "Revisar el alcance de las plantillas públicas desde un cliente MCP.",
+      "label": "Alcance de las plantillas de ejemplo",
+      "job": "Consultar por categoría cuántas plantillas públicas hay y los intervalos de tareas y días previos al evento.",
       "audience": "public",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/scripts/mcp-server/server.py",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/scripts/mcp-server/server.py#L89-L101",
       "surfaces": [
         {
           "kind": "mcp",
@@ -75,63 +87,146 @@
           "action": "read",
           "access": "local_stdio",
           "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/scripts/mcp-server/server.py#L105-L115",
+          "server": "madlab-public-demo",
           "transport": "stdio",
-          "setup": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/scripts/mcp-server/README.md",
-          "first_action": "get_public_demo_template_coverage({})"
+          "setup": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/scripts/mcp-server/README.md",
+          "first_action": "Consultar el resumen del catálogo de demostración sin parámetros."
         }
       ],
       "offers": []
     },
     {
       "id": "project-phases",
-      "label": "Fases del programa",
-      "job": "Consultar las fases disponibles para planear las actividades.",
+      "label": "Fases de planificación",
+      "job": "Consultar las fases predeterminadas para organizar las actividades de un proyecto.",
       "audience": "workspace_member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/phases.ts",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/phases.ts#L18-L26",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/phases",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/phases.ts#L18-L26"
         }
       ],
       "offers": []
     },
     {
       "id": "task-schedule",
-      "label": "Calendario de tareas",
-      "job": "Consultar las tareas del proyecto y sus relaciones de planeación.",
+      "label": "Consulta de tareas",
+      "job": "Revisar páginas de tareas y acotarlas por proyecto, responsable, estado, fase o dificultad.",
       "audience": "workspace_member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/tasks.ts",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/tasks.ts#L81-L97",
       "surfaces": [
         {
           "kind": "api",
           "entry": "GET /api/tasks",
           "action": "read",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/tasks.ts#L51-L67"
         }
       ],
       "offers": []
     },
     {
       "id": "task-creation",
-      "label": "Registro de tareas",
-      "job": "Agregar una tarea con sus atributos de planeación al proyecto autorizado.",
+      "label": "Alta de tareas",
+      "job": "Registrar una tarea con su fase, estimación de tiempo y dependencias de otras actividades.",
       "audience": "workspace_member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/760f310bfdba2f08d1fd56af7a80912dd6aad681/apps/server/src/routes/tasks.ts",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/tasks.ts#L186-L203",
       "surfaces": [
         {
           "kind": "api",
           "entry": "POST /api/tasks",
           "action": "write",
           "access": "authenticated",
-          "observed": "source_reviewed"
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/tasks.ts#L173-L179"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "project-overview",
+      "label": "Detalle de un proyecto",
+      "job": "Consultar la composición del equipo y el número de tareas de un proyecto concreto.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/projects.ts#L113-L127",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/projects/{id}",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/projects.ts#L76-L92"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "task-detail",
+      "label": "Contexto de una tarea",
+      "job": "Revisar a qué proyecto pertenece una tarea y si tiene una persona asignada.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/tasks.ts#L150-L160",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/tasks/{id}",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/server/src/routes/tasks.ts#L111-L141"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "gantt-view",
+      "label": "Cronograma de actividades",
+      "job": "Visualizar en un diagrama de Gantt la planificación manual o calculada para las tareas cargadas que cumplen los filtros.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/client/src/components/GanttChart/GanttChart.tsx#L15-L22",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://madlab.quest/app",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/client/src/App.tsx#L182-L189",
+          "first_action": "Elegir la vista de Gantt y revisar las tareas del intervalo visible."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "task-workload",
+      "label": "Carga estimada de trabajo",
+      "job": "Consultar el número de tareas y las horas estimadas del conjunto cargado que cumple los filtros actuales.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/client/src/components/StatsGrid.tsx#L41-L65",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://madlab.quest/app",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/accionables-madlab/blob/66fa96bbb8e58f247893517bc329446e92c82c7c/apps/client/src/App.tsx#L200-L214",
+          "first_action": "Abrir la vista de lista y consultar el resumen de las tareas filtradas."
         }
       ],
       "offers": []

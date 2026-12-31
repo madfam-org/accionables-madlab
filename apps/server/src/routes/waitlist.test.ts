@@ -11,6 +11,7 @@ vi.mock('../config/database.js', () => ({
 }));
 
 import Fastify, { type FastifyInstance } from 'fastify';
+import { DrizzleQueryError } from 'drizzle-orm';
 import { waitlistRoutes, __resetWaitlistCountCacheForTests } from './waitlist.js';
 
 function mockCountQuery(value: number, calls = { n: 0 }) {
@@ -98,5 +99,82 @@ describe('GET /waitlist/count', () => {
     // The shape is { value: count() }; the value field's type comes from drizzle.
     // We just assert the key exists — that proves we're not selecting `id`.
     expect(Object.keys(capturedSelect)).toEqual(['value']);
+  });
+});
+
+describe('POST /waitlist', () => {
+  let app: FastifyInstance;
+  let logged: string;
+  let inserted: Record<string, unknown> | undefined;
+
+  function mockSignup(returning: () => Promise<unknown>) {
+    dbStub.select.mockImplementationOnce(() => ({
+      from: () => ({ where: () => ({ limit: async () => [] }) }),
+    }));
+    dbStub.insert.mockImplementationOnce(() => ({
+      values: (v: Record<string, unknown>) => {
+        inserted = v;
+        return { returning };
+      },
+    }));
+  }
+
+  beforeEach(async () => {
+    logged = '';
+    inserted = undefined;
+    app = Fastify({
+      logger: { level: 'info', stream: { write: (line: string) => { logged += line; } } },
+    });
+    await app.register(waitlistRoutes, { prefix: '/api' });
+    await app.ready();
+    dbStub.select.mockReset();
+    dbStub.insert.mockReset();
+  });
+  afterEach(async () => { await app.close(); });
+
+  const signup = (payload: Record<string, unknown>) =>
+    app.inject({ method: 'POST', url: '/api/waitlist', payload });
+
+  it('logs the row id, not the email', async () => {
+    mockSignup(async () => [{ id: 'row-1', createdAt: new Date() }]);
+
+    const res = await signup({ email: 'Person@Example.com', name: 'Person Name' });
+
+    expect(res.statusCode).toBe(201);
+    expect(logged).toContain('id=row-1');
+    expect(logged).not.toMatch(/person@example\.com|Person Name/i);
+  });
+
+  it('ignores the retired ndProfile field: no error, not stored', async () => {
+    for (const ndProfile of ['adhd', 'not-a-known-value']) {
+      mockSignup(async () => [{ id: 'row-2', createdAt: new Date() }]);
+
+      const res = await signup({ email: 'person@example.com', useCase: 'classes', ndProfile });
+
+      expect(res.statusCode).toBe(201);
+      expect(inserted).toMatchObject({ email: 'person@example.com', useCase: 'classes' });
+      expect(inserted).not.toHaveProperty('ndProfile');
+    }
+  });
+
+  it('logs a failed insert by type and code, without the submitted values', async () => {
+    const pgError = Object.assign(new Error('value too long'), {
+      code: '22001',
+      detail: 'Failing row contains (person@example.com)',
+    });
+    mockSignup(async () => {
+      throw new DrizzleQueryError(
+        'insert into "waitlist"',
+        ['person@example.com', 'Person Name'],
+        pgError,
+      );
+    });
+
+    const res = await signup({ email: 'person@example.com', name: 'Person Name' });
+
+    expect(res.statusCode).toBe(500);
+    expect(logged).toContain('DrizzleQueryError');
+    expect(logged).toContain('22001');
+    expect(logged).not.toMatch(/person@example\.com|Person Name/i);
   });
 });
